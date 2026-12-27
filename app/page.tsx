@@ -196,9 +196,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Google Reviews */}
-      <Section>
-        <ReviewsSection />
-      </Section>
+      <ReviewsSection />
 
       {/* Testimonials */}
       {testimonials.length > 0 && (

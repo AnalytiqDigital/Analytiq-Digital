@@ -12,6 +12,7 @@ const MIGRATIONS = [
   '0002_whatsapp_agent.sql',
   '0003_portal.sql',
   '0004_blog_rich_content.sql',
+  '0005_phase1_content_fixes.sql',
 ];
 
 async function main() {

@@ -45,7 +45,7 @@ const SLIDES: Slide[] = [
     title: 'Website Development',
     description:
       'Lightning-fast, SEO-ready websites that turn visitors into enquiries — built mobile-first for how Nigeria actually browses.',
-    points: ['Loads in under 2s on mobile data', 'SEO structure built in from day one', 'A clear next step on every page'],
+    points: ['Built for fast mobile loading', 'SEO structure built in from day one', 'A clear next step on every page'],
     href: '/services/website-development',
     cta: 'Build my website',
     accent: '#22d3ee',

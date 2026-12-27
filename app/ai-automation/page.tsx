@@ -58,7 +58,7 @@ const offerings = [
     points: [
       'Process review and automation roadmap',
       'Approvals, invoicing and reporting on autopilot',
-      'Measured time savings from week one',
+      'Track time savings after launch',
     ],
     href: '/services/custom-software',
   },
