@@ -9,6 +9,12 @@ const CANONICAL_HOST = 'www.analytiq.ng';
 const PUBLIC_ADMIN_PATHS = ['/admin/login'];
 const PUBLIC_PORTAL_PATHS = ['/portal/login', '/portal/signup'];
 
+const LEGACY_PORTFOLIO_REDIRECTS: Record<string, string> = {
+  '/portfolio/Custom- Coporate- Website': '/portfolio/custom-corporate-website',
+  '/portfolio/Garage- management- System': '/portfolio/garage-management-system',
+  '/portfolio/Naija-Erp': '/portfolio/analytiq-erp',
+};
+
 export async function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
   const host = request.headers.get('host') || '';
@@ -17,6 +23,7 @@ export async function proxy(request: NextRequest) {
   const bareHost = host.split(':')[0];
 
   let needsRedirect = false;
+  let redirectStatus = 308;
 
   // Only force HTTPS in production, and never on local development hosts
   const isLocalhost = bareHost === 'localhost' || bareHost === '127.0.0.1';
@@ -31,8 +38,16 @@ export async function proxy(request: NextRequest) {
     needsRedirect = true;
   }
 
+  const normalizedPathname = pathname.replace(/%20/g, ' ');
+  const canonicalPortfolioPath = LEGACY_PORTFOLIO_REDIRECTS[normalizedPathname];
+  if (canonicalPortfolioPath) {
+    url.pathname = canonicalPortfolioPath;
+    needsRedirect = true;
+    redirectStatus = 301;
+  }
+
   if (needsRedirect) {
-    return NextResponse.redirect(url, 308);
+    return NextResponse.redirect(url, redirectStatus);
   }
 
   // Protect the admin dashboard and its API routes.

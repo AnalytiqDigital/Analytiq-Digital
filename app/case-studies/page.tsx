@@ -6,8 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { getPublishedCaseStudies } from '@/lib/queries';
 
-// ISR: admin saves revalidate this path via revalidatePublicPages.
-export const revalidate = 600;
+export const dynamic = 'force-dynamic';
 
 export const metadata = buildMetadata({
   title: 'Case Studies',
@@ -29,7 +28,7 @@ export default async function CaseStudiesPage() {
           Recent work, and the outcomes that mattered
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-white/85">
-          A selection of engagements across dashboards, automation, and custom systems. Client names are withheld where requested — the numbers and approach are real.
+          A selection of engagements across dashboards, automation, and custom systems. Client names are withheld where requested.
         </p>
       </Section>
 

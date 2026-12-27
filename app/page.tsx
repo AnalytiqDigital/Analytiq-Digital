@@ -19,11 +19,7 @@ import JsonLd from '@/components/JsonLd';
 import { faqSchema } from '@/lib/schema';
 import { siteConfig } from '@/lib/site-config';
 
-// Incremental Static Regeneration: the home page content changes only when an
-// admin edits it, and each save now calls revalidatePath('/'). A 10-minute
-// window keeps visits fast (no DB round-trips per visitor) while bounding
-// staleness if a revalidation hook is ever missed.
-export const revalidate = 600;
+export const dynamic = 'force-dynamic';
 
 export const metadata = buildMetadata({
   title: 'AI, Software, Automation & Data Analytics',
@@ -196,9 +192,7 @@ export default async function HomePage() {
       </Section>
 
       {/* Google Reviews */}
-      <Section>
-        <ReviewsSection />
-      </Section>
+      <ReviewsSection />
 
       {/* Testimonials */}
       {testimonials.length > 0 && (

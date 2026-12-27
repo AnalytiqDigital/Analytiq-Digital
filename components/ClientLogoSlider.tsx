@@ -19,7 +19,7 @@ export default function ClientLogoSlider({ clients }: { clients: ClientLogo[] })
             <div key={`${client.name}-${i}`} className="flex h-16 w-40 shrink-0 items-center justify-center">
               <Image
                 src={client.logoUrl}
-                alt={client.name}
+                alt={`${client.name} logo`}
                 width={140}
                 height={56}
                 className="max-h-12 w-auto object-contain grayscale transition hover:grayscale-0"
