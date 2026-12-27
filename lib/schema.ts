@@ -4,7 +4,7 @@ import { services } from './services-data';
 export function organizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'ProfessionalService', 'LocalBusiness'],
+    '@type': 'ProfessionalService',
     '@id': `${siteConfig.url}/#organization`,
     name: siteConfig.name,
     alternateName: siteConfig.shortName,

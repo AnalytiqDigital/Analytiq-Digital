@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import JsonLd from '@/components/JsonLd';
 import VisitorTracker from '@/components/VisitorTracker';
+import CursorField from '@/components/CursorField';
 import PageTransition from '@/components/PageTransition';
 import { organizationSchema, personSchema, websiteSchema } from '@/lib/schema';
 import { siteConfig } from '@/lib/site-config';
@@ -60,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <Header />
         <VisitorTracker />
+        <CursorField />
         <main id="main-content" className="flex-1">
           <PageTransition>{children}</PageTransition>
         </main>
