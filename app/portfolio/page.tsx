@@ -6,8 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema } from '@/lib/schema';
 import { getPublishedPortfolio } from '@/lib/queries';
 
-// ISR: admin saves revalidate this path via revalidatePublicPages.
-export const revalidate = 600;
+export const dynamic = 'force-dynamic';
 
 export const metadata = buildMetadata({
   title: 'Portfolio',
