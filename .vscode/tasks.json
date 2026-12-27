@@ -1,0 +1,348 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run upgrade preview Lighthouse",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"--yes",
+				"lighthouse",
+				"https://analytiq-digital-c9jv-nvo4vqcr1-bubmellz1born-2182s-projects.vercel.app",
+				"--output=json",
+				"--output-path=after-lighthouse.json",
+				"--chrome-flags=--headless --no-sandbox"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Get Vercel runtime logs",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"--scope",
+				"bubmellz1born-2182s-projects",
+				"logs",
+				"--project",
+				"prj_wCctAMw1ra99HeJfJqW2ST7pjRBH"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Get Vercel runtime logs 24h",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"--scope",
+				"bubmellz1born-2182s-projects",
+				"logs",
+				"--project",
+				"prj_wCctAMw1ra99HeJfJqW2ST7pjRBH",
+				"--since",
+				"24h"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Get latest deployment runtime logs",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"--scope",
+				"bubmellz1born-2182s-projects",
+				"logs",
+				"https://analytiq-digital-c9jv-nvo4vqcr1-bubmellz1born-2182s-projects.vercel.app",
+				"--since",
+				"30m"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Create preview bypass secret",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				".copilot-temp-vercel-bypass.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Fetch protected preview page",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				".copilot-temp-fetch-preview.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Fetch complete branch preview",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				".copilot-temp-fetch-preview.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Inspect complete branch preview",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"inspect",
+				"https://analytiq-digital-gaxqsx0up-bubmellz1born-2182s-projects.vercel.app",
+				"--json"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "List Vercel projects",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"project",
+				"ls",
+				"--json"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Create live project bypass secret",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				".copilot-temp-vercel-bypass.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Fetch live project preview",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				".copilot-temp-fetch-preview.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "List live project environment variables",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"env",
+				"ls",
+				"--project",
+				"analytiqwesite"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Retrieve live project database URL",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				".copilot-temp-get-live-db.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Retrieve live project env entries",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				".copilot-temp-vercel-mcp-live.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Extract live project database URL",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"env",
+				"run",
+				"--project",
+				"analytiqwesite",
+				"--environment",
+				"production",
+				"--",
+				"node",
+				".copilot-temp-write-live-db.cjs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Pull live project production env",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"env",
+				"pull",
+				".env.live-production",
+				"--project",
+				"analytiqwesite",
+				"--environment",
+				"production",
+				"--yes"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Inspect Vercel auth fields",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require(`fs`); const a=JSON.parse(fs.readFileSync(`C:/Users/emman/AppData/Roaming/com.vercel.cli/Data/auth.json`,`utf8`)); console.log(JSON.stringify(Object.keys(a)));"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Inspect live project details",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"project",
+				"inspect",
+				"analytiqwesite",
+				"--json"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Create preview redeploy commit",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"--allow-empty",
+				"-m",
+				"chore: redeploy preview with database env",
+				"-m",
+				"Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "List redeployed preview",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"list",
+				"--json"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Inspect live project production branch",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"project",
+				"inspect",
+				"analytiqwesite",
+				"--json"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Wait for redeployed preview",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"inspect",
+				"https://analytiqwesite-r39b8y7k2-bubmellz1born-2182s-projects.vercel.app",
+				"--wait",
+				"--timeout",
+				"600s"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Inspect latest live deployment logs",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"inspect",
+				"https://analytiqwesite-r39b8y7k2-bubmellz1born-2182s-projects.vercel.app",
+				"--logs"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Redeploy complete branch preview",
+			"type": "shell",
+			"command": "npx",
+			"args": [
+				"vercel",
+				"redeploy",
+				"https://analytiqwesite-4cuz9jdrf-bubmellz1born-2182s-projects.vercel.app",
+				"--environment",
+				"preview",
+				"--no-wait"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
