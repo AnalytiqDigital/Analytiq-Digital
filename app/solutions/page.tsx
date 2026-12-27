@@ -39,6 +39,12 @@ const capabilities = [
   },
 ];
 
+const industryPages = [
+  { label: 'Retail & Distribution', href: '/industries/retail-distribution' },
+  { label: 'Solar, Real Estate & Professional Services', href: '/industries/solar-real-estate-professional-services' },
+  { label: 'Hospitality & Restaurants', href: '/industries/hospitality-restaurants' },
+];
+
 export default function SolutionsPage() {
   return (
     <>
@@ -52,6 +58,20 @@ export default function SolutionsPage() {
         <p className="mt-4 max-w-2xl text-lg text-white/85">
           Common operational needs we build for regularly — each adapted to your specific catalogue, branches, and workflow rather than sold as a rigid one-size-fits-all product.
         </p>
+      </Section>
+
+      <Section>
+        <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">Explore industry workflows</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink/70">
+          Start with the operation you want to improve, then see which AnalytIQ service fits the workflow.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          {industryPages.map((item) => (
+            <Link key={item.href} href={item.href} className="btn-outline">
+              {item.label}
+            </Link>
+          ))}
+        </div>
       </Section>
 
       <Section>
