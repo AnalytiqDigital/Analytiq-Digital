@@ -14,6 +14,7 @@ import CinematicReveal, { StaggerWords } from '@/components/CinematicReveal';
 import ServicePersona, { PersonaRelated, personaHeading } from '@/components/ServicePersona';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/schema';
+import AutomationFlow from '@/components/AutomationFlow';
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -83,7 +84,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           </div>
         </CinematicReveal>
       </Section>
-
+      {service.slug === 'ai-automation' && <AutomationFlow />}
       {/* Answer-first summary: a quotable 2-sentence block for AI search engines. */}
       <Section className="pb-0">
         <CinematicReveal>
