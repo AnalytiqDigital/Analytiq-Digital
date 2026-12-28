@@ -47,4 +47,5 @@ export const adminNavItems: AdminNavItem[] = [
   { href: '/admin/visits', label: 'Visitor Feed', icon: Inbox },
   { href: '/admin/media', label: 'Media Library', icon: ImageIcon },
   { href: '/admin/settings', label: 'Settings', icon: Settings },
+    { href: '/admin/documents', label: 'Documents', icon: FileText },
 ];
