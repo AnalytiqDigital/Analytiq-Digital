@@ -58,11 +58,6 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             <li><Link href="/website-development-abuja" className="hover:text-accent-light">Website Developer in Abuja</Link></li>
             <li><Link href="/whatsapp-ai-assistant-nigeria" className="hover:text-accent-light">WhatsApp AI Assistant</Link></li>
-            <li><Link href="/ai-agents" className="hover:text-accent-light">AI Agents</Link></li>
-            <li><Link href="/ai-software-development" className="hover:text-accent-light">AI Software Development</Link></li>
-            <li><Link href="/industries/retail-distribution" className="hover:text-accent-light">Retail & Distribution</Link></li>
-            <li><Link href="/industries/solar-real-estate-professional-services" className="hover:text-accent-light">Solar, Real Estate & Professional Services</Link></li>
-            <li><Link href="/industries/hospitality-restaurants" className="hover:text-accent-light">Hospitality & Restaurants</Link></li>
             <li><Link href="/about" className="hover:text-accent-light">About</Link></li>
             <li><Link href="/portfolio" className="hover:text-accent-light">Portfolio</Link></li>
             <li><Link href="/case-studies" className="hover:text-accent-light">Case Studies</Link></li>
@@ -82,14 +77,11 @@ export default function Footer() {
               </a>
             </li>
             <li className="flex gap-4 pt-2">
-              <a href={siteConfig.social.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-accent-light" aria-label="LinkedIn">
+              <a href={siteConfig.social.linkedin} className="hover:text-accent-light" aria-label="LinkedIn">
                 LinkedIn
               </a>
-              <a href={siteConfig.social.x} target="_blank" rel="noopener noreferrer" className="hover:text-accent-light" aria-label="X (Twitter)">
+              <a href={siteConfig.social.x} className="hover:text-accent-light" aria-label="X (Twitter)">
                 X
-              </a>
-              <a href={siteConfig.googleReviewsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent-light" aria-label="Google reviews">
-                Google
               </a>
             </li>
           </ul>

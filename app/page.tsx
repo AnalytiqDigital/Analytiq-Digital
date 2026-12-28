@@ -13,8 +13,7 @@ import ReviewsSection from '@/components/ReviewsSection';
 import CTA from '@/components/CTA';
 import EcosystemSection from '@/components/EcosystemSection';
 import CinematicHero from '@/components/CinematicHero';
-import AgenticStory from '@/components/AgenticStory';
-import AskAnalytIQ from '@/components/AskAnalytIQ';
+import RepositionStory from '@/components/RepositionStory';
 import CinematicReveal from '@/components/CinematicReveal';
 import FAQ from '@/components/FAQ';
 import JsonLd from '@/components/JsonLd';
@@ -71,7 +70,7 @@ export default async function HomePage() {
     <>
       <CinematicHero />
 
-      <AgenticStory />
+      <RepositionStory />
 
       <EcosystemSection />
 
@@ -114,8 +113,6 @@ export default async function HomePage() {
           ))}
         </div>
       </Section>
-
-      <AskAnalytIQ />
 
       {/* Featured Solutions */}
       <Section tone="off">
