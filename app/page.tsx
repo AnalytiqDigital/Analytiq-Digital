@@ -13,6 +13,7 @@ import ReviewsSection from '@/components/ReviewsSection';
 import CTA from '@/components/CTA';
 import EcosystemSection from '@/components/EcosystemSection';
 import CinematicHero from '@/components/CinematicHero';
+import RepositionStory from '@/components/RepositionStory';
 import CinematicReveal from '@/components/CinematicReveal';
 import FAQ from '@/components/FAQ';
 import JsonLd from '@/components/JsonLd';
@@ -68,6 +69,8 @@ export default async function HomePage() {
   return (
     <>
       <CinematicHero />
+
+      <RepositionStory />
 
       <EcosystemSection />
 
